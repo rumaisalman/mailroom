@@ -25,7 +25,7 @@ checks the result at the end; the agent does the middle.
 - Before calling any change "done", run the checks and show the output:
   `uv run pyright` and `uv run ruff check .` must both pass.
 
-## Concepts the learner has covered (up to lesson 13.7)
+## Concepts the learner has covered (up to lesson 13.7, plus file basics)
 
 Only use these in code unless the learner has been taught something new (see next section):
 
@@ -45,16 +45,24 @@ Only use these in code unless the learner has been taught something new (see nex
 - **13.7** lists and `len()`; dictionaries (`dict[str, str]`), keys and values; records as dicts
   read with `record["key"]`; `KeyError`, `.get(key, default)`, `IndexError`;
   `sorted()` / `.sort()`, `key=` with `lambda`, `reverse=True`; text vs number sorting
+- **Taught in session with PRIMM-AI+ (ahead of 13.8)** — reading a text file with
+  `with open(path, encoding="utf-8") as file:` and `file.read()` (the whole file is one `str`,
+  so `text[0]` is one character); `.splitlines()` (one `str` per line, header included);
+  `.split(",")` (fields of one line, always `str`, counted from index 0); `is` for checking a
+  type (`type(x) is str`; keep `==` for ordinary values); `from mailroom import name` to use a
+  function from another file in the project, and why `if __name__ == "__main__":` stops `main()`
+  running on import
 
 ### Not yet covered (do not use without teaching first)
 
-Reading files (13.8), dates/`datetime` (13.9), tracebacks in depth (13.10), pytest / test files
-(13.11), `try` / `except`, classes, modules and packages, imports beyond what `uv init` created,
-dataclasses / Pydantic, JSON, `async`, `elif`/`match` beyond what a lesson showed, f-strings with
-format specs, `*args`/`**kwargs`, decorators, generators, third-party libraries.
+Reading files beyond the basics above (13.8), dates/`datetime` (13.9), tracebacks in depth
+(13.10), pytest / test files (13.11), `try` / `except`, classes, packages, imports of anything
+other than the project's own files, dataclasses / Pydantic, JSON, `async`, `elif`/`match` beyond
+what a lesson showed, f-strings with format specs, `*args`/`**kwargs`, decorators, generators,
+third-party libraries.
 
-Note: the `if __name__ == "__main__":` line in `main.py` is scaffolding from `uv init`; treat it as
-"this runs `main()` when the file is run" until it is taught properly.
+Note: `in` on a string (`"gift-buyers" in line`) was used once in a practice snippet but has not
+been taught with PRIMM-AI+ yet.
 
 ## Teaching rule: anything new is taught first with PRIMM-AI+
 
