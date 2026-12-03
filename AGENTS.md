@@ -25,7 +25,7 @@ checks the result at the end; the agent does the middle.
 - Before calling any change "done", run the checks and show the output:
   `uv run pyright` and `uv run ruff check .` must both pass.
 
-## Concepts the learner has covered (up to lesson 13.7, plus file basics)
+## Concepts the learner has covered (up to lesson 13.8)
 
 Only use these in code unless the learner has been taught something new (see next section):
 
@@ -52,10 +52,15 @@ Only use these in code unless the learner has been taught something new (see nex
   type (`type(x) is str`; keep `==` for ordinary values); `from mailroom import name` to use a
   function from another file in the project, and why `if __name__ == "__main__":` stops `main()`
   running on import
+- **13.8** text from a file: a Windows line can end in an invisible `\r` (carriage return), so
+  `"open\r" == "open"` is `False` even though both print as `open` — when look-alike values do
+  not match, suspect an invisible character; `.strip()` cleans both **ends** of a text (not the
+  middle), so strip each line before `.split(",")`; printing a list shows hidden characters
+  (`['open\r']`). Recognize only, do not use yet: `Path("...").read_text(encoding="utf-8")`
 
 ### Not yet covered (do not use without teaching first)
 
-Reading files beyond the basics above (13.8), dates/`datetime` (13.9), tracebacks in depth
+Reading files beyond the basics above, `Path` from `pathlib`, dates/`datetime` (13.9), tracebacks in depth
 (13.10), pytest / test files (13.11), `try` / `except`, classes, packages, imports of anything
 other than the project's own files, dataclasses / Pydantic, JSON, `async`, `elif`/`match` beyond
 what a lesson showed, f-strings with format specs, `*args`/`**kwargs`, decorators, generators,
