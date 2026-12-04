@@ -57,10 +57,20 @@ Only use these in code unless the learner has been taught something new (see nex
   not match, suspect an invisible character; `.strip()` cleans both **ends** of a text (not the
   middle), so strip each line before `.split(",")`; printing a list shows hidden characters
   (`['open\r']`). Recognize only, do not use yet: `Path("...").read_text(encoding="utf-8")`
+- **Taught in session with PRIMM-AI+ (part of 13.9)** — `from datetime import date, timedelta`;
+  `date.fromisoformat("2026-11-20")` turns a `YYYY-MM-DD` `str` into a `date` (printing it shows
+  `2026-11-20`, `type()` shows `<class 'datetime.date'>`); `run_date - timedelta(days=30)` gives
+  the date 30 days earlier (2026-11-20 → 2026-10-21); `>=` / `<` compare two `date` values
+  (later is bigger); `date(2026, 12, 1)` builds a date from year, month, day; `.weekday()` gives
+  the day of the week as a number counted from 0 (0 = Monday … 6 = Sunday; 2026-12-01 → 1,
+  2027-01-01 → 4, 2027-01-04 → 0); `day + timedelta(days=1)` inside a `while` loop to step to
+  the first Monday (the loop can run zero times); `day.isoformat()` turns a `date` back into a
+  `"YYYY-MM-DD"` `str` (the reverse of `date.fromisoformat`); a `date` and a `str` are never `==`,
+  even when both print the same
 
 ### Not yet covered (do not use without teaching first)
 
-Reading files beyond the basics above, `Path` from `pathlib`, dates/`datetime` (13.9), tracebacks in depth
+Reading files beyond the basics above, `Path` from `pathlib`, the rest of dates/`datetime` (13.9, e.g. `date.today()`), tracebacks in depth
 (13.10), pytest / test files (13.11), `try` / `except`, classes, packages, imports of anything
 other than the project's own files, dataclasses / Pydantic, JSON, `async`, `elif`/`match` beyond
 what a lesson showed, f-strings with format specs, `*args`/`**kwargs`, decorators, generators,
@@ -82,6 +92,10 @@ it**. Do not quietly slip new syntax into the code. Teach with the book's five s
 4. **Modify** — the learner changes one thing, predicts again, runs again.
 5. **Make** — the learner specifies their own version; the agent builds it; the learner verifies.
 
+**Faster mode (chosen by the learner, to reach step 18 of the Mailroom Lab):** for small
+concepts, do only **Predict → Run** (plus a short Investigate when the prediction was wrong).
+Keep the full five steps only for big concepts (for example pytest, classes, async).
+
 Rule of thumb: **predict before you run, every time.** After teaching, add the concept to the
 "covered" list above (with the lesson number if it came from the book).
 
@@ -92,6 +106,9 @@ Rule of thumb: **predict before you run, every time.** After teaching, add the c
 - Prefer plain, readable code over clever code. Clear names over short names.
 - Money is always `int` cents. Dates are `YYYY-MM-DD` strings until 13.9 is covered.
 - Totals and dates come from tested functions, never from a model's reply.
+- **Never read today's date inside the logic.** Functions in `mailroom.py` take the run date as a
+  parameter (a `YYYY-MM-DD` string). Only the command line may read today's date, and only when
+  `--run-date` is not given. This keeps every function deterministic and testable.
 - Use `assert` to check known answers (the known-answer test) until pytest is taught.
 - Before running anything, tell the learner what will run and ask them to predict the output.
 - Explain errors by quoting the error line and naming the error type (`TypeError`, `KeyError`, …).
