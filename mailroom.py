@@ -4,7 +4,7 @@
 #   uv run python mailroom.py next-send --run-date 2026-11-20
 # Leave out --run-date to use today's date.
 #
-# checks.py tests the functions in this file.
+# test_mailroom.py tests the functions in this file (run: uv run pytest).
 
 import argparse
 from datetime import date, timedelta

@@ -22,8 +22,10 @@ checks the result at the end; the agent does the middle.
   - Add a dependency: `uv add <package>` (ask the learner first; explain why it is needed)
 - Type checker: **Pyright** in strict mode → `uv run pyright`
 - Linter / formatter: **ruff** → `uv run ruff check .` and `uv run ruff format .`
+- Tests: **pytest** → `uv run pytest`. The checks that used to live in `checks.py` are now
+  tests in `test_mailroom.py` (`checks.py` was deleted).
 - Before calling any change "done", run the checks and show the output:
-  `uv run pyright` and `uv run ruff check .` must both pass.
+  `uv run pytest`, `uv run pyright` and `uv run ruff check .` must all pass.
 
 ## Concepts the learner has covered (up to lesson 13.8)
 
@@ -77,11 +79,18 @@ Only use these in code unless the learner has been taught something new (see nex
   `parser.add_subparsers(dest="command", required=True)` and `commands.add_parser("next-send")`,
   each with its own options; `args.command` is only the command's name as a `str`
   (`"next-send"`), the program's own code decides what to do with it
+- **Taught in session with PRIMM-AI+ (part of 13.11; Predict → Run → Investigate, the learner
+  chose to skip Modify and Make)** — pytest: `uv run pytest` finds every function whose name
+  starts with `test_` in files named `test_*.py` and runs it, with no `main()` calling it; each
+  test uses plain `assert`; output shows `.` for a pass and `F` for a fail, and a summary line
+  like `1 failed, 1 passed`; one failing test does not stop the others from running. One test per
+  behavior, named for the behavior it checks
 
 ### Not yet covered (do not use without teaching first)
 
 Reading files beyond the basics above, `Path` from `pathlib`, tracebacks in depth
-(13.10), pytest / test files (13.11), `try` / `except`, classes, packages, imports of anything
+(13.10), pytest beyond the basics above (fixtures, `parametrize`, `pytest.raises`),
+`try` / `except`, classes, packages, imports of anything
 other than the project's own files, dataclasses / Pydantic, JSON, `async`, `elif`/`match` beyond
 what a lesson showed, f-strings with format specs, `*args`/`**kwargs`, decorators, generators,
 third-party libraries.
@@ -119,7 +128,8 @@ Rule of thumb: **predict before you run, every time.** After teaching, add the c
 - **Never read today's date inside the logic.** Functions in `mailroom.py` take the run date as a
   parameter (a `YYYY-MM-DD` string). Only the command line may read today's date, and only when
   `--run-date` is not given. This keeps every function deterministic and testable.
-- Use `assert` to check known answers (the known-answer test) until pytest is taught.
+- Known answers are checked as pytest tests in `test_mailroom.py`: one `test_` function per
+  behavior, named for that behavior, using plain `assert`.
 - Before running anything, tell the learner what will run and ask them to predict the output.
 - **When something breaks, show the learner the full error first, exactly as printed** (the whole
   traceback), before changing any code or data. Fix only after the learner has seen it.
