@@ -66,11 +66,21 @@ Only use these in code unless the learner has been taught something new (see nex
   2027-01-01 → 4, 2027-01-04 → 0); `day + timedelta(days=1)` inside a `while` loop to step to
   the first Monday (the loop can run zero times); `day.isoformat()` turns a `date` back into a
   `"YYYY-MM-DD"` `str` (the reverse of `date.fromisoformat`); a `date` and a `str` are never `==`,
-  even when both print the same
+  even when both print the same; `date.today()` gives today's `date` (it changes every day, so
+  only the command line may call it); `day.year` and `day.month` are `int`s (`2026`, `12` — a
+  number, not `"December"`), and `day.month + 1` can be `13`, which is not a month, so December
+  needs its own rule
+- **Taught in session (faster mode)** — `import argparse` (comes with Python):
+  `parser.add_argument("--since-days", type=int, default=30)`; what is typed arrives as text and
+  `type=int` turns it into an `int`; `--since-days` is read as `args.since_days` (dash → `_`); an
+  option not given takes its `default` (`None` here); commands with
+  `parser.add_subparsers(dest="command", required=True)` and `commands.add_parser("next-send")`,
+  each with its own options; `args.command` is only the command's name as a `str`
+  (`"next-send"`), the program's own code decides what to do with it
 
 ### Not yet covered (do not use without teaching first)
 
-Reading files beyond the basics above, `Path` from `pathlib`, the rest of dates/`datetime` (13.9, e.g. `date.today()`), tracebacks in depth
+Reading files beyond the basics above, `Path` from `pathlib`, tracebacks in depth
 (13.10), pytest / test files (13.11), `try` / `except`, classes, packages, imports of anything
 other than the project's own files, dataclasses / Pydantic, JSON, `async`, `elif`/`match` beyond
 what a lesson showed, f-strings with format specs, `*args`/`**kwargs`, decorators, generators,
