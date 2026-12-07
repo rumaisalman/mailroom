@@ -121,6 +121,8 @@ Rule of thumb: **predict before you run, every time.** After teaching, add the c
   `--run-date` is not given. This keeps every function deterministic and testable.
 - Use `assert` to check known answers (the known-answer test) until pytest is taught.
 - Before running anything, tell the learner what will run and ask them to predict the output.
+- **When something breaks, show the learner the full error first, exactly as printed** (the whole
+  traceback), before changing any code or data. Fix only after the learner has seen it.
 - Explain errors by quoting the error line and naming the error type (`TypeError`, `KeyError`, …).
 - Commit with git in small steps with clear messages; never force-push or rewrite history.
 - Never commit secrets (`.env`, API keys, tokens).
